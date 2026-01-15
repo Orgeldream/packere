@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PACKERE - Sample Extraction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: #888888;
+            --border-color: #333333;
+            --font-main: 'Josefin Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-color);
+            color: var(--text-color);
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            /* fill screen */
+            height: 100vh;
+            background: url('OrgelDream_circle_template.png') no-repeat center center;
+            background-size: 50%;
+            /* Adjust size as needed, 50% of viewport */
+            opacity: 0.1;
+            z-index: 0;
+            /* Just above body bg */
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto 0;
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 4px;
+            position: relative;
+            z-index: 1;
+            /* Ensure content is above background */
+        }
+
+        .header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        .card {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .file-display {
+            flex: 1;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 12px 15px;
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .file-display::placeholder {
+            color: #444;
+        }
+
+        .btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-family: var(--font-main);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #222;
+            border-color: #666;
+        }
+
+        .btn:disabled {
+            border-color: #222;
+            color: #444;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+            width: 100%;
+            padding: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #ddd;
+            border-color: #ddd;
+            color: #000;
+        }
+
+        .btn-danger {
+            border-color: #662222;
+            color: #cc4444;
+            width: 120px;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #331111;
+            border-color: #cc4444;
+            color: #ff6666;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .segmented-control {
+            display: flex;
+            gap: 0;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .segment-btn {
+            flex: 1;
+            background: transparent;
+            color: #666;
+            border: none;
+            border-right: 1px solid var(--border-color);
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-main);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .segment-btn:last-child {
+            border-right: none;
+        }
+
+        .segment-btn.active {
+            background: #fff;
+            color: #000;
+        }
+
+        .segment-btn:hover:not(.active) {
+            color: #fff;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .console {
+            background: #050505;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 20px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.6;
+            color: #888;
+            white-space: pre-wrap;
+        }
+
+        .open-folder {
+            background: transparent;
+            color: var(--accent-color);
+            border: none;
+            padding: 15px;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            font-family: var(--font-main);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .open-folder:hover {
+            color: #fff;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .progress-bar {
+            background: #111;
+            border-radius: 2px;
+            height: 4px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #fff;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 1px solid #333;
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .status-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            background: #0a0a0a;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .status-line.scanning {
+            border-left: 2px solid #555;
+        }
+
+        .status-line.processing {
+            border-left: 2px solid #fff;
+        }
+
+
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .footer-link {
+            color: #444;
+            font-size: 11px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="container">
+        <div class="header">
+            <div class="title">PACKERE</div>
+            <div class="subtitle">// SAMPLE EXTRACTION FOR WOAS + FEARM MICEL</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Input Source</div>
+            <div class="file-input-wrapper">
+                <input type="text" class="file-display" id="fileDisplay" placeholder="No files selected..." readonly>
+                <button class="btn" onclick="document.getElementById('fileInput').click()">Files</button>
+                <button class="btn" onclick="document.getElementById('folderInput').click()">Folder</button>
+                <input type="file" id="fileInput" accept="audio/*,.wav,.mp3,.aif,.aiff,.flac,.m4a,.ogg" multiple>
+                <input type="file" id="folderInput" webkitdirectory directory multiple style="display: none;">
+            </div>
+        </div>
+
+        <div class="settings-grid">
+            <div class="card">
+                <div class="card-title">Sensitivity</div>
+                <div class="segmented-control">
+                    <button class="segment-btn active" onclick="setSensitivity('low')">Low</button>
+                    <button class="segment-btn" onclick="setSensitivity('medium')">Medium</button>
+                    <button class="segment-btn" onclick="setSensitivity('high')">High</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Sample Length</div>
+                <div class="segmented-control">
+                    <button class="segment-btn active" onclick="setLength('short')">Short</button>
+                    <button class="segment-btn" onclick="setLength('normal')">Normal</button>
+                    <button class="segment-btn" onclick="setLength('long')">Long</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="processBtn" onclick="processSamples()" disabled>START
+                EXTRACTION</button>
+            <button class="btn btn-danger" id="stopBtn" onclick="stopProcessing()" disabled>STOP</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title">System Log</div>
+            <div class="console" id="console">System Ready.
+                Waiting for input...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <button class="open-folder" id="downloadBtn" onclick="downloadSamples()" style="display: none;">Download Packed
+            Samples (ZIP)</button>
+
+        <div class="footer">
+            <a href="https://orgeldream.com" class="footer-link">www.orgeldream.com</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <script>
+        let audioFiles = [];
+        let settings = {
+            sensitivity: 'low',
+            length: 'short'
+        };
+        let processing = false;
+        let scanning = false;
+        let stopRequested = false;
+        let extractedSamples = [];
+        let isFolder = false;
+        let activeStatusLines = [];
+
+        const fileInput = document.getElementById('fileInput');
+        const folderInput = document.getElementById('folderInput');
+        const fileDisplay = document.getElementById('fileDisplay');
+        const processBtn = document.getElementById('processBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const consoleEl = document.getElementById('console');
+        const progressBar = document.getElementById('progressBar');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        fileInput.addEventListener('change', (e) => {
+            audioFiles = Array.from(e.target.files);
+            isFolder = false;
+            if (audioFiles.length > 0) {
+                fileDisplay.value = `${audioFiles.length} file(s) selected`;
+                processBtn.disabled = false;
+                log(`Selected ${audioFiles.length} audio file(s)\n`);
+            }
+        });
+
+        folderInput.addEventListener('change', async (e) => {
+            scanning = true;
+            stopRequested = false;
+            processBtn.disabled = true;
+            stopBtn.disabled = false;
+            consoleEl.innerHTML = '';
+
+            logWithSpinner('Scanning folder structure...', 'scanning');
+
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+            const allFiles = Array.from(e.target.files);
+
+            if (stopRequested) {
+                log('\nScan stopped by user.\n');
+                scanning = false;
+                stopBtn.disabled = true;
+                return;
+            }
+
+            audioFiles = allFiles.filter(file => {
+                const ext = file.name.toLowerCase();
+                return ext.endsWith('.wav') || ext.endsWith('.mp3') ||
+                    ext.endsWith('.aif') || ext.endsWith('.aiff') ||
+                    ext.endsWith('.flac') || ext.endsWith('.m4a') ||
+                    ext.endsWith('.ogg') || ext.endsWith('.aac');
+            });
+            isFolder = true;
+
+            clearStatus();
+
+            if (audioFiles.length > 0) {
+                fileDisplay.value = `Folder: ${audioFiles.length} audio file(s) found`;
+                processBtn.disabled = false;
+                log(`✓ Found ${audioFiles.length} audio file(s) in folder\n`);
+            } else {
+                log('No audio files found in selected folder\n');
+                processBtn.disabled = true;
+            }
+
+            scanning = false;
+            stopBtn.disabled = true;
+        });
+
+        function setSensitivity(level) {
+            settings.sensitivity = level;
+            document.querySelectorAll('.settings-grid .card:first-child .segment-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function setLength(length) {
+            settings.length = length;
+            document.querySelectorAll('.settings-grid .card:last-child .segment-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function log(message) {
+            const div = document.createElement('div');
+            div.textContent = message;
+            consoleEl.appendChild(div);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        function logWithSpinner(message, className) {
+            const div = document.createElement('div');
+            div.className = `status-line ${className}`;
+            div.innerHTML = `<span class="spinner"></span>${message}`;
+            consoleEl.appendChild(div);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+            activeStatusLines.push(div);
+            return div;
+        }
+
+        function clearStatus() {
+            activeStatusLines.forEach(div => {
+                if (div.parentNode) {
+                    div.parentNode.removeChild(div);
+                }
+            });
+            activeStatusLines = [];
+        }
+
+        function updateProgress(percent) {
+            progressBar.style.width = percent + '%';
+        }
+
+        async function processSamples() {
+            if (audioFiles.length === 0 || processing || scanning) return;
+
+            processing = true;
+            stopRequested = false;
+            processBtn.disabled = true;
+            stopBtn.disabled = false;
+            consoleEl.innerHTML = '';
+            extractedSamples = [];
+            updateProgress(0);
+            downloadBtn.style.display = 'none';
+
+            log('='.repeat(60) + '\n');
+            log('PACKERE - Kick & Snare Focused Extraction\n');
+            log('='.repeat(60) + '\n');
+            log(`Mode: ${isFolder ? 'FOLDER' : 'FILES'}\n`);
+            log(`Files to process: ${audioFiles.length}\n`);
+            log('='.repeat(60) + '\n\n');
+
+            try {
+                let params = getParameters();
+                log(`Settings: ${settings.sensitivity} sensitivity\n`);
+                log(`Initial Threshold: ${params.threshold}dB\n`);
+                log(`Min distance: ${params.minDistance}ms\n\n`);
+
+                let allTransients = [];
+
+                // Adaptive processing loop
+                let attempts = 0;
+                const maxAttempts = 3;
+                let currentThreshold = params.threshold;
+
+                while (attempts < maxAttempts && allTransients.length < 200) {
+                    if (attempts > 0) {
+                        log(`\nNot enough samples found (${allTransients.length}). Lowering threshold to ${currentThreshold}dB...\n`);
+                    }
+
+                    let fileCount = 0;
+                    allTransients = []; // Reset and re-scan everything with new threshold
+
+                    for (const file of audioFiles) {
+                        if (stopRequested) break;
+
+                        fileCount++;
+                        // Always update spinner for current file
+                        const fileStatus = logWithSpinner(`Processing ${file.name} (${fileCount}/${audioFiles.length})`, 'processing');
+
+                        // Yield to UI
+                        await new Promise(r => setTimeout(r, 0));
+
+                        const transients = await analyzeDrumHitsWithAttackAnalysis(file, currentThreshold, params.minDistance);
+
+                        // Remove spinner line
+                        if (fileStatus.parentNode) fileStatus.parentNode.removeChild(fileStatus);
+
+                        if (transients.length > 0) {
+                            log(`> ${file.name}: Found ${transients.length} hits\n`);
+                        }
+
+                        allTransients.push(...transients);
+
+                        if (attempts === 0) {
+                            updateProgress((fileCount / audioFiles.length) * 50);
+                        }
+                    }
+
+                    if (stopRequested) break;
+
+                    if (allTransients.length >= 200) {
+                        break;
+                    }
+
+                    // Lower threshold for next attempt
+                    currentThreshold -= 6; // Drop 6dB
+                    attempts++;
+                }
+
+                if (stopRequested) {
+                    log('\nSTOPPED by user.\n');
+                    processing = false;
+                    processBtn.disabled = false;
+                    stopBtn.disabled = true;
+                    return;
+                }
+
+                log(`\n✓ Total hits found: ${allTransients.length}\n`);
+
+                // If still not enough, force fill later, warn now
+                if (allTransients.length === 0) {
+                    log('No hits detected even after lowering threshold! Try a different source.\n');
+                    processing = false;
+                    processBtn.disabled = false;
+                    stopBtn.disabled = true;
+                    return;
+                }
+
+                // Sort by strength and categorize
+                const sorted = allTransients.sort((a, b) => b.strength - a.strength);
+
+                log(`\nCategorizing with attack+punch analysis...\n`);
+                const { bass, mid, fx, high } = categorizeWithAttackPunchAnalysis(sorted);
+
+                log(`\n✓ Categories:\n`);
+                log(`  bass (kicks): ${bass.length}\n`);
+                log(`  mid (snares): ${mid.length}\n`);
+                log(`  fx (effects): ${fx.length}\n`);
+                log(`  high (hats): ${high.length}\n`);
+                log(`  Total: ${bass.length + mid.length + fx.length + high.length}\n`);
+
+                // Extract samples
+                log(`\nExtracting samples...\n`);
+                await extractSamples(bass, mid, fx, high);
+
+                if (!stopRequested) {
+                    log('\n' + '='.repeat(50) + '\n');
+                    log('✓ EXTRACTION COMPLETE!\n');
+                    log(`${extractedSamples.length} Samples Packed\n`);
+                    log('='.repeat(50) + '\n');
+                    playCompletionPing();
+                    downloadBtn.style.display = 'block';
+                }
+
+            } catch (error) {
+                log(`\n✗ Error: ${error.message}\n`);
+                console.error(error);
+            } finally {
+                processing = false;
+                processBtn.disabled = false;
+                stopBtn.disabled = true;
+                updateProgress(100);
+                clearStatus();
+            }
+        }
+
+        function stopProcessing() {
+            stopRequested = true;
+            log('\n*** STOPPING... ***\n');
+        }
+
+        function getParameters() {
+            let threshold, minDistance;
+
+            if (settings.sensitivity === 'low') {
+                threshold = -24;
+                minDistance = 0.04;
+            } else if (settings.sensitivity === 'high') {
+                threshold = -36;
+                minDistance = 0.02;
+            } else {
+                threshold = -30;
+                minDistance = 0.03;
+            }
+
+            return { threshold, minDistance };
+        }
+
+        async function analyzeDrumHitsWithAttackAnalysis(file, thresholdDb, minDistanceSec) {
+            return new Promise((resolve) => {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const reader = new FileReader();
+
+                reader.onload = async (e) => {
+                    try {
+                        const arrayBuffer = e.target.result;
+                        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+
+                        const channelData = audioBuffer.getChannelData(0);
+                        const sampleRate = audioBuffer.sampleRate;
+                        const minDistanceSamples = Math.floor(minDistanceSec * sampleRate);
+
+                        // Calculate RMS for faster envelope
+                        const windowSize = Math.floor(0.005 * sampleRate); // 5ms window
+                        const envelope = new Float32Array(channelData.length);
+
+                        for (let i = 0; i < channelData.length; i++) {
+                            let sum = 0;
+                            let count = 0;
+                            const start = Math.max(0, i - windowSize);
+                            const end = Math.min(channelData.length, i + windowSize);
+
+                            for (let j = start; j < end; j++) {
+                                sum += Math.abs(channelData[j]);
+                                count++;
+                            }
+                            envelope[i] = sum / count;
+                        }
+
+                        // Find peaks
+                        const threshold = Math.pow(10, thresholdDb / 20);
+                        const peaks = [];
+
+                        const start = Math.floor(0.01 * sampleRate);
+                        const end = channelData.length - Math.floor(0.01 * sampleRate);
+
+                        for (let i = start; i < end; i++) {
+                            if (envelope[i] > threshold &&
+                                envelope[i] > envelope[i - 1] &&
+                                envelope[i] >= envelope[i + 1]) {
+
+                                if (peaks.length === 0 || (i - peaks[peaks.length - 1].index) > minDistanceSamples) {
+                                    // Extract hit segment for analysis
+                                    const hitStart = Math.max(0, i - Math.floor(0.01 * sampleRate));
+                                    const hitEnd = Math.min(channelData.length, i + Math.floor(0.08 * sampleRate));
+                                    const hitSegment = channelData.slice(hitStart, hitEnd);
+
+                                    // Calculate attack characteristics
+                                    let attackSharpness = 0;
+                                    let punchiness = 0;
+
+                                    // Find the minimum before the peak
+                                    let minBeforePeak = envelope[i];
+                                    let minIndex = i;
+                                    for (let j = i; j > Math.max(0, i - Math.floor(0.02 * sampleRate)); j--) {
+                                        if (envelope[j] < minBeforePeak) {
+                                            minBeforePeak = envelope[j];
+                                            minIndex = j;
+                                        }
+                                    }
+
+                                    // Attack sharpness = rise from minimum to peak
+                                    attackSharpness = envelope[i] - minBeforePeak;
+
+                                    // Punchiness = ratio of early energy to late energy
+                                    const earlyWindow = Math.floor(0.01 * sampleRate); // First 10ms
+                                    const lateWindow = Math.floor(0.03 * sampleRate); // Next 30ms
+
+                                    let earlyEnergy = 0;
+                                    let lateEnergy = 0;
+
+                                    for (let j = 0; j < Math.min(hitSegment.length, earlyWindow); j++) {
+                                        earlyEnergy += Math.abs(hitSegment[j]);
+                                    }
+
+                                    for (let j = earlyWindow; j < Math.min(hitSegment.length, earlyWindow + lateWindow); j++) {
+                                        lateEnergy += Math.abs(hitSegment[j]);
+                                    }
+
+                                    punchiness = lateEnergy > 0 ? earlyEnergy / lateEnergy : earlyEnergy;
+
+                                    // Apply filters for frequency analysis
+                                    const filteredData = applyMultiBandFilters(hitSegment, sampleRate);
+
+                                    // Calculate energy in each band
+                                    let lowEnergy = 0, midEnergy = 0, highEnergy = 0;
+
+                                    for (let j = 0; j < hitSegment.length; j++) {
+                                        lowEnergy += Math.abs(filteredData.low[j]);
+                                        midEnergy += Math.abs(filteredData.mid[j]);
+                                        highEnergy += Math.abs(filteredData.high[j]);
+                                    }
+
+                                    const totalEnergy = lowEnergy + midEnergy + highEnergy;
+                                    const lowRatio = totalEnergy > 0 ? lowEnergy / totalEnergy : 0;
+                                    const midRatio = totalEnergy > 0 ? midEnergy / totalEnergy : 0;
+                                    const highRatio = totalEnergy > 0 ? highEnergy / totalEnergy : 0;
+
+                                    // Calculate zero-crossing rate for noise content
+                                    let zeroCrossings = 0;
+                                    for (let j = 1; j < hitSegment.length; j++) {
+                                        if ((hitSegment[j] >= 0 && hitSegment[j - 1] < 0) ||
+                                            (hitSegment[j] < 0 && hitSegment[j - 1] >= 0)) {
+                                            zeroCrossings++;
+                                        }
+                                    }
+                                    const zcr = zeroCrossings / hitSegment.length;
+
+                                    // Calculate pitchishness
+                                    const pitch = detectPitch(hitSegment, sampleRate);
+
+                                    // Calculate noise content for snares
+                                    const earlyPart = hitSegment.slice(0, Math.floor(hitSegment.length * 0.3));
+                                    const latePart = hitSegment.slice(Math.floor(hitSegment.length * 0.3));
+
+                                    let earlyZCR = 0;
+                                    for (let j = 1; j < earlyPart.length; j += 2) { // Stride 2 for speed
+                                        if ((earlyPart[j] >= 0 && earlyPart[j - 1] < 0) || (earlyPart[j] < 0 && earlyPart[j - 1] >= 0)) {
+                                            earlyZCR++;
+                                        }
+                                    }
+
+                                    let lateZCR = 0;
+                                    for (let j = 1; j < latePart.length; j += 2) { // Stride 2 for speed
+                                        if ((latePart[j] >= 0 && latePart[j - 1] < 0) || (latePart[j] < 0 && latePart[j - 1] >= 0)) {
+                                            lateZCR++;
+                                        }
+                                    }
+
+                                    earlyZCR = earlyPart.length > 0 ? (earlyZCR * 2) / earlyPart.length : 0;
+                                    lateZCR = latePart.length > 0 ? (lateZCR * 2) / latePart.length : 0;
+
+                                    const noiseContent = lateZCR > 0 ? Math.min(1.0, lateZCR / (earlyZCR + 0.001)) : 0;
+
+                                    peaks.push({
+                                        file: file,
+                                        time: i / sampleRate,
+                                        strength: envelope[i],
+                                        index: i,
+                                        zcr: zcr,
+                                        pitch: pitch,
+                                        lowRatio: lowRatio,
+                                        midRatio: midRatio,
+                                        highRatio: highRatio,
+                                        attackSharpness: attackSharpness,
+                                        punchiness: punchiness,
+                                        noiseContent: noiseContent,
+                                        earlyZCR: earlyZCR,
+                                        lateZCR: lateZCR
+                                    });
+
+                                    i += Math.floor(minDistanceSamples / 2);
+                                }
+                            }
+                        }
+
+                        resolve(peaks);
+                    } catch (err) {
+                        console.error('Error analyzing drum hits:', err);
+                        resolve([]);
+                    } finally {
+                        audioContext.close();
+                    }
+                };
+
+                reader.onerror = () => {
+                    resolve([]);
+                };
+
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        function detectPitch(data, sampleRate) {
+            const maxLag = Math.floor(sampleRate / 40); // 40Hz minimum
+            const minLag = Math.floor(sampleRate / 1000); // 1kHz maximum
+            const downsample = 4; // Check every 4th sample for speed
+
+            let bestLag = 0;
+            let bestCorrelation = 0;
+
+            for (let lag = minLag; lag < maxLag && lag < data.length; lag++) {
+                let correlation = 0;
+                // Limit correlation window to first 500 samples (approx 10ms at 44.1k)
+                const maxIndex = Math.min(data.length - lag, 500);
+
+                for (let i = 0; i < maxIndex; i += downsample) {
+                    correlation += data[i] * data[i + lag];
+                }
+
+                if (correlation > bestCorrelation) {
+                    bestCorrelation = correlation;
+                    bestLag = lag;
+                }
+            }
+
+            return bestLag > 0 ? sampleRate / bestLag : 0;
+        }
+
+        function applyMultiBandFilters(data, sampleRate) {
+            // Simple IIR filters for three bands
+            const low = new Float32Array(data.length);
+            const mid = new Float32Array(data.length);
+            const high = new Float32Array(data.length);
+
+            // Low-pass for bass (cutoff ~120Hz - tighter for kicks)
+            const alphaLow = 1.0 / (1.0 + (2 * Math.PI * 120) / sampleRate);
+            low[0] = data[0];
+            for (let i = 1; i < data.length; i++) {
+                low[i] = alphaLow * data[i] + (1 - alphaLow) * low[i - 1];
+            }
+
+            // Band-pass for mid (120Hz - 2kHz)
+            const alphaHighPass = 1.0 / (1.0 + (2 * Math.PI * 120) / sampleRate);
+            const highPassed = new Float32Array(data.length);
+            highPassed[0] = data[0] - low[0];
+            for (let i = 1; i < data.length; i++) {
+                highPassed[i] = alphaHighPass * (highPassed[i - 1] + data[i] - data[i - 1]);
+            }
+
+            const alphaMid = 1.0 / (1.0 + (2 * Math.PI * 2000) / sampleRate);
+            mid[0] = highPassed[0];
+            for (let i = 1; i < data.length; i++) {
+                mid[i] = alphaMid * highPassed[i] + (1 - alphaMid) * mid[i - 1];
+            }
+
+            // High-pass for highs (cutoff ~2kHz)
+            const alphaHigh = 1.0 / (1.0 + (2 * Math.PI * 2000) / sampleRate);
+            high[0] = data[0] - (low[0] + mid[0]);
+            for (let i = 1; i < data.length; i++) {
+                high[i] = alphaHigh * (high[i - 1] + data[i] - data[i - 1]);
+            }
+
+            return { low, mid, high };
+        }
+
+        function categorizeWithAttackPunchAnalysis(transients) {
+            let bass = [], mid = [], fx = [], high = [];
+
+            // Adjusted thresholds for better separation
+            log(`\nKick criteria: lowRatio > 0.35, punchiness > 0.4\n`);
+            log(`Snare criteria: midRatio > 0.3, pitch 150-600Hz\n`);
+            log(`High criteria: highRatio > 0.35 OR zcr > 0.2\n`);
+
+            for (const t of transients) {
+                if (bass.length + mid.length + fx.length + high.length >= 200) break;
+
+                // KICKS: Low frequency dominant
+                const isKick = t.lowRatio > 0.35 &&
+                    t.punchiness > 0.4 &&
+                    t.noiseContent < 0.5;
+
+                // SNARES: Mid-range dominant, some noise
+                const isSnare = t.midRatio > 0.3 &&
+                    t.pitch >= 150 && t.pitch <= 600 &&
+                    t.lowRatio < 0.6;
+
+                // HATS: High frequency or very noisy
+                const isHigh = (t.highRatio > 0.35 || t.zcr > 0.2) &&
+                    t.pitch > 600;
+
+                if (isKick && bass.length < 50) {
+                    bass.push(t);
+                }
+                else if (isSnare && mid.length < 50) {
+                    mid.push(t);
+                }
+                else if (isHigh && high.length < 50) {
+                    high.push(t);
+                }
+                else if (fx.length < 50) {
+                    fx.push(t);
+                }
+            }
+
+            log(`\nPrimary categorization results:\n`);
+            log(`  bass: ${bass.length}, mid: ${mid.length}, fx: ${fx.length}, high: ${high.length}\n`);
+
+            // SECONDARY PASS: Fill categories
+
+            const allSelected = [...bass, ...mid, ...fx, ...high];
+            const remaining = transients.filter(t => !allSelected.includes(t));
+
+            // Fill bass
+            while (bass.length < 50 && remaining.length > 0) {
+                const sortedByKickScore = [...remaining].sort((a, b) => {
+                    const aScore = (a.lowRatio * 0.5) + (a.punchiness * 0.5);
+                    const bScore = (b.lowRatio * 0.5) + (b.punchiness * 0.5);
+                    return bScore - aScore;
+                });
+
+                if (sortedByKickScore.length > 0) {
+                    bass.push(sortedByKickScore[0]);
+                    const index = remaining.indexOf(sortedByKickScore[0]);
+                    remaining.splice(index, 1);
+                } else {
+                    break;
+                }
+            }
+
+            // Fill mid
+            while (mid.length < 50 && remaining.length > 0) {
+                const sortedBySnareScore = [...remaining].sort((a, b) => {
+                    const aScore = (a.midRatio * 0.6) + (a.noiseContent * 0.4);
+                    const bScore = (b.midRatio * 0.6) + (b.noiseContent * 0.4);
+                    return bScore - aScore;
+                });
+
+                if (sortedBySnareScore.length > 0) {
+                    mid.push(sortedBySnareScore[0]);
+                    const index = remaining.indexOf(sortedBySnareScore[0]);
+                    remaining.splice(index, 1);
+                } else {
+                    break;
+                }
+            }
+
+            // Fill high
+            while (high.length < 50 && remaining.length > 0) {
+                const sortedByHighScore = [...remaining].sort((a, b) => {
+                    const aScore = (a.highRatio * 0.6) + (a.zcr * 0.4);
+                    const bScore = (b.highRatio * 0.6) + (b.zcr * 0.4);
+                    return bScore - aScore;
+                });
+
+                if (sortedByHighScore.length > 0) {
+                    high.push(sortedByHighScore[0]);
+                    const index = remaining.indexOf(sortedByHighScore[0]);
+                    remaining.splice(index, 1);
+                } else {
+                    break;
+                }
+            }
+
+            // Fill FX
+            while (fx.length < 50 && remaining.length > 0) {
+                fx.push(remaining.shift());
+            }
+
+            // FINAL PASS: Force fill to 50 each
+            const forceFill = (arr, target) => {
+                const originalLength = arr.length;
+                if (originalLength === 0) return; // Can't fill if empty
+
+                while (arr.length < target) {
+                    // Pick a random sample from the existing ones to duplicate
+                    const source = arr[Math.floor(Math.random() * originalLength)];
+                    arr.push(source);
+                }
+            };
+
+            // Ensure we have at least one sample in each category to clone from
+            // If a category is empty, steal from the closest neighbor
+            if (bass.length === 0 && mid.length > 0) bass.push(mid[0]);
+            if (mid.length === 0 && bass.length > 0) mid.push(bass[0]);
+            if (high.length === 0 && mid.length > 0) high.push(mid[0]);
+            if (fx.length === 0 && mid.length > 0) fx.push(mid[0]);
+
+            if (transients.length > 0) {
+                if (bass.length === 0) bass.push(transients[0]);
+                if (mid.length === 0) mid.push(transients[0]);
+                if (high.length === 0) high.push(transients[0]);
+                if (fx.length === 0) fx.push(transients[0]);
+
+                forceFill(bass, 50);
+                forceFill(mid, 50);
+                forceFill(fx, 50);
+                forceFill(high, 50);
+            }
+
+            log(`\nFinal counts after filling:\n`);
+            log(`  bass: ${bass.length}, mid: ${mid.length}, fx: ${fx.length}, high: ${high.length}\n`);
+
+            return {
+                bass: bass.slice(0, 50),
+                mid: mid.slice(0, 50),
+                fx: fx.slice(0, 50),
+                high: high.slice(0, 50)
+            };
+        }
+
+        async function extractSamples(bass, mid, fx, high) {
+            // Base durations in seconds
+            const baseDurations = {
+                bass: 0.3,
+                mid: 0.2,
+                fx: 0.4,
+                high: 0.1
+            };
+
+            // Multiplier based on settings
+            let multiplier = 1.0;
+            if (settings.length === 'short') multiplier = 0.5;
+            else if (settings.length === 'long') multiplier = 2.0;
+
+            const categories = [
+                { samples: bass, duration: baseDurations.bass * multiplier, name: 'bass' },
+                { samples: mid, duration: baseDurations.mid * multiplier, name: 'mid' },
+                { samples: fx, duration: baseDurations.fx * multiplier, name: 'fx' },
+                { samples: high, duration: baseDurations.high * multiplier, name: 'high' }
+            ];
+
+            let idx = 1;
+            let completed = 0;
+
+            log(`\nExtraction Settings: ${settings.length.toUpperCase()} length (x${multiplier})\n`);
+
+            for (const cat of categories) {
+                if (stopRequested) break;
+
+                log(`  Extracting ${cat.name} (${cat.duration.toFixed(2)}s)...\n`);
+
+                for (let i = 0; i < cat.samples.length; i++) {
+                    if (stopRequested) break;
+
+                    const sample = cat.samples[i];
+                    const extracted = await extractSample(sample, cat.duration);
+                    if (extracted) {
+                        const filename = `${idx}.wav`;
+                        extractedSamples.push({ blob: extracted, name: filename });
+
+                        // Verbose logging for each sample
+                        log(`    [${idx}] Extracted ${cat.name} from ${sample.file.name}\n`);
+
+                        idx++;
+                        completed++;
+
+                        // Periodic yields to keep UI fresh
+                        if (completed % 5 === 0) {
+                            await new Promise(r => setTimeout(r, 0));
+                            updateProgress(60 + (completed / 200 * 40));
+                        }
+                    }
+                }
+            }
+
+            log(`\n✓ Extracted ${completed} samples\n`);
+        }
+
+        async function extractSample(transient, duration) {
+            return new Promise((resolve) => {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const reader = new FileReader();
+
+                reader.onload = async (e) => {
+                    try {
+                        const arrayBuffer = e.target.result;
+                        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+
+                        const startSample = Math.floor(transient.time * audioBuffer.sampleRate);
+                        const lengthSamples = Math.floor(duration * audioBuffer.sampleRate);
+                        const endSample = Math.min(startSample + lengthSamples, audioBuffer.length);
+
+                        if (endSample - startSample <= 0) {
+                            resolve(null);
+                            return;
+                        }
+
+                        // For kicks, include more pre-roll to capture the full attack
+                        const preRoll = Math.floor(0.01 * audioBuffer.sampleRate); // 10ms pre-roll for kicks
+                        const adjustedStart = Math.max(0, startSample - preRoll);
+                        const adjustedLength = Math.min(audioBuffer.length - adjustedStart, lengthSamples + preRoll);
+
+                        const extracted = audioContext.createBuffer(
+                            1,
+                            adjustedLength,
+                            audioBuffer.sampleRate
+                        );
+
+                        const sourceData = audioBuffer.getChannelData(0);
+                        const extractedData = extracted.getChannelData(0);
+
+                        for (let i = 0; i < adjustedLength; i++) {
+                            const sourceIndex = adjustedStart + i;
+                            if (sourceIndex < sourceData.length) {
+                                extractedData[i] = sourceData[sourceIndex];
+                            }
+                        }
+
+                        // Fade in for pre-roll
+                        const fadeInSamples = Math.min(preRoll, adjustedLength);
+                        for (let i = 0; i < fadeInSamples; i++) {
+                            extractedData[i] *= (i / fadeInSamples);
+                        }
+
+                        // Natural Drum Envelope
+                        // Preserve the initial punch
+                        const attackSamples = Math.floor(0.02 * audioBuffer.sampleRate); // 20ms full volume
+                        const fadeStart = Math.min(attackSamples, Math.floor(adjustedLength * 0.5));
+
+                        // Fade out over the ENTIRE rest of the sample
+                        const fadeOutSamples = adjustedLength - fadeStart;
+
+                        if (fadeOutSamples > 0) {
+                            for (let i = fadeStart; i < adjustedLength; i++) {
+                                const normalizedPos = (i - fadeStart) / fadeOutSamples;
+                                // Squared decay: (1-x)^2 for a natural decay
+                                const fadeFactor = Math.pow(1 - normalizedPos, 2);
+                                extractedData[i] *= fadeFactor;
+                            }
+                        }
+
+                        const wavBlob = bufferToWave(extracted);
+                        resolve(wavBlob);
+                    } catch (err) {
+                        console.error('Error extracting sample:', err);
+                        resolve(null);
+                    } finally {
+                        audioContext.close();
+                    }
+                };
+
+                reader.readAsArrayBuffer(transient.file);
+            });
+        }
+
+        function bufferToWave(buffer) {
+            const numOfChannels = buffer.numberOfChannels;
+            const length = buffer.length * numOfChannels * 2 + 44;
+            const arrayBuffer = new ArrayBuffer(length);
+            const view = new DataView(arrayBuffer);
+            let offset = 0;
+
+            setUint32(0x46464952);
+            setUint32(length - 8);
+            setUint32(0x45564157);
+            setUint32(0x20746d66);
+            setUint32(16);
+            setUint16(1);
+            setUint16(numOfChannels);
+            setUint32(buffer.sampleRate);
+            setUint32(buffer.sampleRate * 2 * numOfChannels);
+            setUint16(numOfChannels * 2);
+            setUint16(16);
+            setUint32(0x61746164);
+            setUint32(length - offset - 4);
+
+            for (let i = 0; i < buffer.length; i++) {
+                for (let channel = 0; channel < numOfChannels; channel++) {
+                    const sample = buffer.getChannelData(channel)[i];
+                    view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+                    offset += 2;
+                }
+            }
+
+            return new Blob([arrayBuffer], { type: 'audio/wav' });
+
+            function setUint16(data) {
+                view.setUint16(offset, data, true);
+                offset += 2;
+            }
+
+            function setUint32(data) {
+                view.setUint32(offset, data, true);
+                offset += 4;
+            }
+        }
+
+        async function downloadSamples() {
+            if (extractedSamples.length === 0) return;
+
+            log('\nCreating ZIP file...\n');
+
+            const zip = new JSZip();
+
+            for (let i = 0; i < extractedSamples.length; i++) {
+                zip.file(`${i + 1}.wav`, extractedSamples[i].blob);
+            }
+
+            const zipBlob = await zip.generateAsync({ type: 'blob' });
+            const url = URL.createObjectURL(zipBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'PACKERE_Samples.zip';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            log('✓ ZIP file downloaded!\n');
+        }
+
+        function playCompletionPing() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioContext();
+
+                // Master Gain for ping noise to let you know it's done
+                const masterGain = ctx.createGain();
+                masterGain.gain.value = 0.3; // Limit volume
+                masterGain.connect(ctx.destination);
+
+                // Reverberation
+                const duration = 2.0;
+                const rate = ctx.sampleRate;
+                const length = rate * duration;
+                const impulse = ctx.createBuffer(2, length, rate);
+
+                for (let channel = 0; channel < 2; channel++) {
+                    const data = impulse.getChannelData(channel);
+                    for (let i = 0; i < length; i++) {
+                        // decay noise
+                        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - (i / length), 5);
+                    }
+                }
+
+                const convolver = ctx.createConvolver();
+                convolver.buffer = impulse;
+                convolver.connect(masterGain);
+
+                // Ping Oscillator
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                // Frequency sweep
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime); // A5 high
+                osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.5);
+
+                // Amplitude Envelope
+                gain.gain.setValueAtTime(0, ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+
+                osc.connect(gain);
+
+                // Dry signal
+                gain.connect(masterGain);
+                // Wet signal (to reverb)
+                gain.connect(convolver);
+
+                osc.start();
+                osc.stop(ctx.currentTime + 2.5);
+
+            } catch (e) {
+                console.error("Audio play failed", e);
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
